@@ -34,13 +34,13 @@ export default function App() {
         )}
         {section === "work" && (
           <section id="work">
-            <h2>Work experience</h2>
-            <JobList jobs={work} />
+            <h2>Work Experience</h2>
+            <JobList jobs={work} timeline />
           </section>
         )}
         {section === "clubs" && (
           <section id="clubs">
-            <h2>Clubs and organizations</h2>
+            <h2>Clubs and Organizations</h2>
             <JobList jobs={clubs} />
           </section>
         )}

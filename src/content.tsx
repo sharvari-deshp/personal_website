@@ -13,34 +13,44 @@ const sql = { name: "SQL", icon: "sql" };
 const unity = { name: "Unity", icon: "unity" };
 const csharp = { name: "C#", icon: "csharp" };
 const r = { name: "R", icon: "r" };
+const excel = { name: "Excel", icon: "excel.webp" };
 
 export const profile = {
   name: "Sharvari Deshpande",
   intro:
-    "Computer engineering student in Purdue\u2019s Honors College. I work on data pipelines, machine learning and circuits, and I\u2019m interested in software development and entrepreneurship.",
+    "Hi! I'm a computer engineering student in Purdue\u2019s Honors College. I work on data pipelines, machine learning and circuits, and I\u2019m interested in software and entrepreneurship.",
   location: "West Lafayette, Indiana",
   graduation: "Graduating May 2027",
-  email: "deshpa52@purdue.edu",
+  email: "sharvari.deshp@gmail.com",
   github: "https://github.com/sharvari-deshp",
   linkedin: "https://www.linkedin.com/in/sharvarimdeshpande/",
   resume: "resume/resume_sharvari_deshpande.pdf",
 };
 
+// Languages first, then frameworks and tools. Within each group, ranked by how many
+// Work, Clubs and Projects entries use it; ties go to the more recent.
 export const skills: Tool[] = [
   python,
+  sql,
   { name: "JavaScript", icon: "javascript" },
+  matlab,
   { name: "C", icon: "c" },
-  { name: "C++", icon: "cplusplus" },
   csharp,
   r,
-  sql,
-  matlab,
-  databricks,
   spark,
+  databricks,
   azureDevOps,
+  { name: "React", icon: "react" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
   { name: "scikit-learn", icon: "scikitlearn" },
-  unity,
-  { name: "Git", icon: "git" },
+  { name: "NumPy", icon: "numpy" },
+  { name: "Streamlit", icon: "streamlit" },
+];
+
+// Shown under Skills on the home page (badge images in media/logos/).
+export const certifications = [
+  { name: "Cloud Practitioner", issuer: "AWS Certified", year: "2026", image: "aws_cloud" },
+  { name: "AI Practitioner", issuer: "AWS Certified", year: "2026", image: "aws_ai" },
 ];
 
 export type Job = {
@@ -48,84 +58,100 @@ export type Job = {
   title: string;
   org: string;
   date: string;
+  // Start month as YYYY-MM. Rows are listed oldest first by this, so the timeline reads forward in time.
+  start: string;
+  // The role you're in now. Its row starts open.
+  current?: boolean;
   // icons: shown in the row. tools: shown under the bullets (leave empty to hide).
   icons: Tool[];
   tools: Tool[];
   points: string[];
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
 };
 
 export const work: Job[] = [
-  {
-    logo: "purdue",
-    title: "Undergraduate ML Researcher",
-    org: "Purdue University",
-    date: "Jan 2026 to now",
-    icons: [python, matlab],
-    tools: [python, matlab],
-    points: [
-      "Developed step detection algorithms in Python and MATLAB using Fourier analysis, signal filtering and ML feature engineering, on 1M+ sensor data points across experimental cycles.",
-      "Reviewed academic literature on computational gait analysis to guide the algorithm design.",
-      "Present weekly findings to mentors and fellow researchers.",
-    ],
-    link: { href: "https://www.purdue.edu", label: "Purdue University website" },
-  },
   {
     logo: "oceanfirst",
     title: "Data Engineering Intern",
     org: "OceanFirst Bank",
     date: "Summer 2026",
+    start: "2026-06",
     icons: [python, spark, databricks, azureDevOps, sql],
     tools: [python, spark, databricks, azureDevOps, sql],
     points: [
-      "Built Databricks pipelines and scheduled jobs in Python and PySpark to run ETL on Azure DevOps user health-check data and datasets ingested through Azure Data Factory.",
-      "Added fail-safe data-quality and monitoring alerts with YAML pipeline configurations and SQL validation logic, so failed or incomplete daily data is caught before downstream use.",
-      "Shared progress and findings with the Data and Engineering teams every week.",
+      "Created 4 automated data-quality alerts across 3 production pipelines that notify the department of issues.",
+      "Developed a \u201cHealth Check\u201d Databricks pipeline that transforms 7 Parquet files into 10 Gold-layer tables (1M+ rows) using medallion architecture in Python and SQL, powering a dashboard used by 25+ team members.",
+      "Tracked project progress and reported findings through Azure DevOps boards, work items and sprint updates.",
     ],
-    link: { href: "https://oceanfirst.com", label: "OceanFirst Bank website" },
   },
   {
     logo: "hawaiianelectric",
     title: "Engineering Intern",
     org: "Hawaiian Electric",
     date: "Summer 2025",
+    start: "2025-06",
     icons: [python, sql, spark, databricks],
     tools: [python, sql, spark, databricks],
     points: [
-      "Applied Ward\u2019s linkage clustering and Dynamic Time Warping in Python, SQL and Apache Spark to raw voltage data, uncovering overvoltage trends to improve monitoring.",
-      "Led RTU replacement efforts at Kawailani Electrical Substation, doing circuit analysis and editing CAD wiring diagrams.",
-      "Worked with engineers and contractors to track progress and manage timelines.",
+      "Applied ML methods such as Ward\u2019s linkage clustering and Dynamic Time Warping in Python, SQL and Apache Spark (Databricks) to raw voltage data, uncovering overvoltage trends to enhance monitoring.",
+      "Led the RTU replacement plan at Kawailani Electrical Substation by editing wiring diagrams via circuit analysis.",
+      "Collaborated with engineers and contractors to monitor progress and manage project timelines.",
     ],
-    link: { href: "https://www.hawaiianelectric.com", label: "Hawaiian Electric website" },
   },
   {
     logo: "purdue",
     title: "Undergraduate Data Analyst",
     org: "Purdue University",
     date: "Oct 2023 to May 2025",
-    icons: [{ name: "Excel" }],
-    tools: [],
+    start: "2023-10",
+    icons: [excel],
+    tools: [excel],
     points: [
       "Ran ETL in Excel to keep Purdue\u2019s student admissions datasets accurate for college ranking platforms such as U.S. News.",
       "Used PivotTables and advanced formulas to pull out insights.",
       "Reviewed findings with Purdue\u2019s Director of Data Analytics and Information.",
     ],
-    link: { href: "https://www.purdue.edu", label: "Purdue University website" },
   },
 ];
 
 export const clubs: Job[] = [
   {
+    logo: "purdue",
+    title: "Undergraduate ML Researcher",
+    org: "Purdue Human Motor Behavior Group",
+    date: "Jan 2026 to now",
+    start: "2026-01",
+    current: true,
+    icons: [python, matlab],
+    tools: [python, matlab],
+    points: [
+      "Engineered the lab\u2019s standard IMU preprocessing pipeline in Python, which processes 3M+ rows from 7 IMUs across 30 participants in under 10 minutes.",
+      "Cut per-participant processing time by 85% by automating turn, walking-bout and error detection.",
+      "Designed human-in-the-loop validation pipelines that flag outlier steps and suggest corrected timestamps, ensuring accuracy.",
+    ],
+    links: [
+      { href: "data/final_research_presentation.pdf", label: "Final Research Presentation" },
+      { href: "data/research_symposium_poster.pdf", label: "Research Symposium Poster" },
+    ],
+  },
+  {
     logo: "nasa",
     title: "Frontend Software Developer, Team JARVIS",
     org: "SEARCH of Purdue",
     date: "Aug 2023 to Jan 2025",
+    start: "2023-08",
     icons: [unity, csharp, python],
     tools: [unity, csharp, python],
     points: [
-      "Built an interactive task list in Unity with C# and Python that manages and simulates an astronaut\u2019s command system during the Artemis missions.",
-      "Co-authored the proposal for an autonomous rover and AR astronaut interface, contributing to optimal pathfinding and camera- and LiDAR-based localization.",
-      "Team JARVIS received the \u201cPay It Forward\u201d award for its contributions and STEM outreach, and a mission flag that orbited the Moon aboard Artemis I.",
+      "Developed an interactive astronaut interface in C# on Unity, specializing in simulating task management for NASA\u2019s Artemis missions.",
+      "Co-authored a proposal for an autonomous rover and AR astronaut interface, contributing to pathfinding algorithms and LiDAR or camera-based localization methods.",
+      "Team received \u201cPay It Forward\u201d award for contributions and STEM outreach. Honored with a NASA Artemis I mission flag that orbited the Moon aboard the Artemis I rocket.",
+    ],
+    links: [
+      {
+        href: "https://www.cs.purdue.edu/news/articles/2023/from-lunar-dreams-to-martian-innovations-purdues-jarvis-team-inspires-the-next-giant-leap-in-spacesuit-user-interface.html",
+        label: "Purdue Computer Science News",
+      },
     ],
   },
   {
@@ -133,13 +159,19 @@ export const clubs: Job[] = [
     title: "Data Science Researcher, Viasat",
     org: "Purdue Data Mine",
     date: "Aug to Dec 2024",
+    start: "2024-08",
     icons: [python, r],
     tools: [python, r],
     points: [
       "Co-developed and automated a pipeline in Python and R to collect and clean satellite data from the DiscosWeb API for geospatial analysis.",
-      "Co-presented the findings to Viasat representatives.",
+      "Presented findings to Viasat corporate representatives.",
     ],
-    link: { href: "https://datamine.purdue.edu", label: "Purdue Data Mine website" },
+    links: [
+      {
+        href: "https://crp.the-examples-book.com/art-of-space-warfare-orbital-modeling-of-cascading-effects-from-debris-based-on-space-consumption-350/",
+        label: "Project Page",
+      },
+    ],
   },
 ];
 
@@ -151,10 +183,31 @@ export type Project = {
   // A list of tools with icons, or one line of plain text.
   tools: Tool[] | string;
   points: string[];
-  link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    logo: "jobrec",
+    name: "JobRec",
+    date: "Apr to Dec 2026",
+    summary:
+      "An applicant-focused job board that matches you to listings from your resume. I was one of four developers and worked mostly on the interface and bug fixes.",
+    tools: [
+      python,
+      { name: "JavaScript", icon: "javascript" },
+      { name: "React", icon: "react" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+    ],
+    points: [
+      "Rebuilt the frontend from server-rendered HTML in React and Tailwind, creating 16 pages and components (Jobs, Job Detail, Bookmarks, Profile) for a live job board.",
+      "Shipped job bookmarks, profile editing and anonymous listing reports end to end, writing both the React UI and the Python API, with reports rate-limited to 10 per hour.",
+      "Third-highest contributor to the project, with 74 commits and 9,000+ lines of code; fixed UI bugs and wrote 45 unit and integration tests.",
+    ],
+    links: [
+      { href: "https://github.com/Work-At-JobRec/JobRec", label: "Code on GitHub" },
+    ],
+  },
   {
     logo: "truthdrift",
     name: "TruthDrift",
@@ -163,26 +216,30 @@ export const projects: Project[] = [
       "Paste in AI-generated text and it tells you, sentence by sentence, which claims look made up and how confident it is.",
     tools: [python, { name: "scikit-learn", icon: "scikitlearn" }, { name: "NumPy", icon: "numpy" }, { name: "Streamlit", icon: "streamlit" }],
     points: [
-      "ML model using TF-IDF, Jaccard similarity and cosine similarity features.",
-      "Streamlit interface with per-sentence predictions and confidence scores.",
-      "Removing low-value GloVe embeddings improved accuracy by around 10%.",
+      "Built a low-latency hallucination classifier on the FEVER dataset using TF-IDF and GloVe similarity features, reaching 0.72 F1 at 1.5 ms per sentence on CPU with no transformer inference.",
+      "Created a Streamlit frontend with per-sentence predictions and confidence scores for user-inputted AI-generated text.",
+      "Improved model accuracy by 10% by removing low-value GloVe embeddings.",
     ],
-    link: { href: "https://github.com/sharvari-deshp/TruthDrift", label: "Code on GitHub" },
+    links: [{ href: "https://github.com/sharvari-deshp/TruthDrift", label: "Code on GitHub" }],
   },
   {
     logo: "ewi",
     name: "EWI",
-    date: "Jan to May 2026",
+    date: "Mar to May 2026",
     summary: "A fully functional electronic wind instrument on an RP2350 microcontroller, designed and built by a team I captained.",
     tools: [{ name: "C", icon: "c" }, { name: "RP2350", icon: "raspberrypi" }],
     points: [
-      "Tremolo in embedded C over I2C to an AD5693 DAC, with GPIO button control.",
-      "SPI-driven LCD that renders \u201cEWI\u201d in custom pixel art lettering.",
+      "Implemented tremolo in embedded C via I2C to an AD5693 DAC, with GPIO button control.",
+      "Programmed and wired an SPI-driven LCD to render an interactive display.",
+    ],
+    links: [
+      { href: "https://github.com/AreeshSobhani/362_Project_EWI", label: "Code on GitHub" },
+      { href: "data/362_SPARK_Team6.pdf", label: "Project Poster (PDF)" },
     ],
   },
   {
     logo: "audioamp",
-    name: "Audio amplifier",
+    name: "Audio Amplifier",
     date: "Apr to May 2025",
     summary: (
       <>
@@ -190,7 +247,7 @@ export const projects: Project[] = [
         <span className="nowrap">op-amps</span>.
       </>
     ),
-    tools: "SPICE, op-amps, oscilloscope",
+    tools: "SPICE, Op-Amps, Oscilloscope",
     points: [
       "Simulated and validated the full circuit in SPICE before building it.",
       "Measured frequency response and output power on an oscilloscope.",

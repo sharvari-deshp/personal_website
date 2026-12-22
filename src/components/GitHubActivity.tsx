@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
-// public/data/github.json, refreshed every day by scripts/update-github.mjs.
+// Live from /api/github (a Vercel function, see api/github.js). If that fails, or when running
+// locally with `npm run dev`, the saved copy in public/data/github.json is used instead.
 type Activity = {
   updated: string;
   year: number;
@@ -66,11 +67,13 @@ export default function GitHubActivity() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetch("data/github.json")
-      .then((response) => {
+    const load = (url: string) =>
+      fetch(url).then((response) => {
         if (!response.ok) throw new Error(String(response.status));
-        return response.json();
-      })
+        return response.json() as Promise<Activity>;
+      });
+    load("/api/github")
+      .catch(() => load("data/github.json"))
       .then(setData)
       .catch(() => setFailed(true));
   }, []);

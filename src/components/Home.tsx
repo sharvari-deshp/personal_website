@@ -1,4 +1,4 @@
-import { profile, skills } from "../content";
+import { certifications, profile, skills } from "../content";
 import { BulbIcon, CapIcon, DocIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon, SigmaIcon } from "../icons";
 import GitHubActivity from "./GitHubActivity";
 import { iconSrc } from "./Tools";
@@ -59,6 +59,22 @@ export default function Home() {
               <li key={s.name}>
                 <img src={iconSrc(s.icon!)} alt="" />
                 {s.name === "scikit-learn" ? <span className="nowrap">{s.name}</span> : s.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="certifications">
+          <h2>Certifications</h2>
+          <ul>
+            {certifications.map((c) => (
+              <li key={c.image}>
+                <img src={`media/logos/${c.image}.png`} alt="" />
+                <span>
+                  {c.name}
+                  <small>
+                    {c.issuer}, {c.year}
+                  </small>
+                </span>
               </li>
             ))}
           </ul>

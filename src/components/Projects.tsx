@@ -26,11 +26,11 @@ export default function Projects() {
                 ))}
               </ul>
             </details>
-            {p.link && (
-              <p>
-                <a href={p.link.href}>{p.link.label}</a>
+            {p.links?.map((link) => (
+              <p key={link.href}>
+                <a href={link.href}>{link.label}</a>
               </p>
-            )}
+            ))}
           </div>
         </article>
       ))}
