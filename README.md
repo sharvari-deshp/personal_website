@@ -10,6 +10,6 @@ React and TypeScript, built with Vite, hosted on Vercel.
 - `public/data/github.json`: fallback copy of that activity (`npm run github` refreshes it)
 - `public/resume/`: replace the PDF and keep the same file name
 
-Website Link: sharvarid.vercel.app
+Website Link: [sharvarid.vercel.app](https://sharvarid.vercel.app)
 
 To run it locally: `npm install`, then `npm run dev` and open http://localhost:5173.
