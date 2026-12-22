@@ -1,0 +1,295 @@
+:root {
+  --accent: #a9d1a3;
+  --accent-dark: #2a452b;
+  --text: #f5f5f5;
+  --text-soft: #d9d9d9;
+  --text-quiet: #a6a6a6;
+  --line: #2a2a2a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--text);
+  font: 16px/1.55 Sora, system-ui, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+a:hover { color: #fff; }
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3, strong { font-weight: 600; }
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon.solid { fill: currentColor; stroke: none; }
+
+.date { color: var(--text-quiet); font-size: 15px; }
+.nowrap { white-space: nowrap; }
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 24px;
+  padding-top: 24px;
+}
+.name {
+  padding: 8px 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav { display: flex; gap: 28px; }
+nav a {
+  padding: 9px 0;
+  border-bottom: 2px solid transparent;
+  color: #b0b0b0;
+  font-size: 17px;
+  text-decoration: none;
+}
+nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
+
+/* Home */
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 44px;
+  padding: 60px 0 72px;
+}
+.portrait { border-radius: 50%; object-fit: cover; }
+
+.about { flex: 1 1 380px; min-width: 0; }
+.about h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; }
+.about > p { margin-top: 14px; color: var(--text-soft); font-size: 17px; }
+.about .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  color: var(--text-quiet);
+  font-size: 16px;
+}
+.facts span { display: inline-flex; align-items: center; gap: 7px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 18px 22px; margin-top: 26px; }
+.links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 14px;
+  text-decoration: none;
+}
+.links span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: var(--accent);
+}
+.links .icon { width: 26px; height: 26px; }
+.links a:hover { color: #fff; }
+.links a:hover span { background: #3b5f3c; }
+
+.github { flex: 0 1 320px; min-width: 260px; }
+.github svg { display: block; width: 100%; height: auto; }
+.github text { fill: var(--text-quiet); font-size: 11px; }
+.github p { margin-top: 18px; color: var(--text-soft); line-height: 1.5; }
+
+.background {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 52px 44px;
+  padding: 40px 0 72px;
+  border-top: 1px solid var(--line);
+}
+.background h2 { margin-bottom: 22px; font-size: 22px; line-height: 1.3; }
+.background ul { display: grid; padding: 0; list-style: none; }
+
+.skills { flex: 0 1 390px; min-width: 0; }
+.skills ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 6px; margin-left: -10px; }
+.skills li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+}
+.skills img { width: 40px; height: 40px; object-fit: contain; }
+
+/* Skills, Certifications and Education sit side by side, and wrap on smaller screens. */
+.certifications { flex: 0 1 250px; min-width: 0; }
+.certifications ul { gap: 20px; }
+.certifications li { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.4; }
+.certifications img { width: 56px; height: 56px; flex: none; }
+.certifications small { display: block; color: var(--text-quiet); font-size: inherit; }
+
+/* None of the columns stretch, so the spare width is split evenly between them. */
+.education { flex: 0 1 320px; min-width: 0; }
+.education ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px 24px; }
+.education li { display: flex; align-items: center; gap: 19px; font-size: 15px; line-height: 1.4; }
+.education .icon, .education img { width: 34px; height: 34px; margin-left: 5px; flex: none; }
+.education .icon { color: var(--accent); }
+.education small { display: block; color: var(--text-quiet); font-size: inherit; }
+
+.education .school { width: 44px; height: 44px; margin: 0 -5px 0 0; }
+
+/* Work, clubs and projects */
+
+#work, #clubs, #projects { padding: 52px 0 64px; }
+#work > h2, #clubs > h2, #projects > h2 {
+  margin-bottom: 20px;
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--accent); }
+details[open] > summary .bar { display: none; }
+
+.job { border-top: 1px solid var(--line); }
+.job summary { display: flex; align-items: center; gap: 18px; padding: 18px 0; }
+.number { width: 18px; flex: none; color: var(--text-quiet); font-size: 15px; }
+
+/* Work Experience is a timeline: the numbers become circles linked by a line. */
+.timeline .number {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  margin-top: 9px;
+  flex: none;
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--accent-dark);
+  border-radius: 50%;
+  background: #000;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* A circle fills in while its row is open. */
+.timeline .job[open] > summary .number { background: var(--accent); border-color: var(--accent); color: var(--accent-dark); }
+
+/* The line that links the numbers. Each row draws its own piece:
+   summary::before above the circle, summary::after below it, .job-body::before through the open details.
+   The circle's center is 41px below the top of its summary (18px padding + 9px margin + 14px). */
+.timeline .job summary { position: relative; }
+.timeline .job summary::before,
+.timeline .job summary::after,
+.timeline .job-body::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  width: 2px;
+  background: var(--accent-dark);
+}
+.timeline .job summary::before { top: -1px; height: 42px; }
+.timeline .job summary::after { top: 41px; bottom: 0; }
+.timeline .job-body { position: relative; }
+.timeline .job-body::before { top: 0; bottom: 0; }
+.timeline .job:first-child summary::before,
+.timeline .job:last-child summary::after,
+.timeline .job:last-child .job-body::before { display: none; }
+.timeline .job:last-child[open] summary::after { display: none; }
+.logo { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.title { flex: 1 1 200px; min-width: 0; color: var(--text-quiet); font-size: 15px; line-height: 1.5; }
+.title strong { display: block; color: var(--text); font-size: 18px; line-height: 1.35; }
+.job-icons { display: flex; align-items: center; gap: 12px; color: var(--text-quiet); font-size: 14px; }
+.job-icons img { width: 20px; height: 20px; object-fit: contain; }
+.job .date { width: 172px; flex: none; text-align: right; }
+
+.job-body { max-width: 812px; padding: 0 0 26px 98px; }
+.timeline .job-body { max-width: 822px; padding-left: 108px; }
+/* Without numbers the details line up under the title: logo 44px + gap 18px. */
+.unnumbered .job-body { padding-left: 62px; }
+.job-body p { margin-top: 16px; font-size: 15px; }
+
+details ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  color: var(--text-soft);
+}
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--text-quiet); }
+.tools span { display: inline-flex; align-items: center; gap: 7px; }
+.tools img { width: 16px; height: 16px; object-fit: contain; }
+.tools, .job-body .tools, .project .tools { font-size: 14px; }
+
+.project { display: flex; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); }
+.project > img { width: 88px; height: 88px; border-radius: 10px; flex: none; }
+.project > div { flex: 1; min-width: 0; }
+.project header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
+.project h3 { font-size: 20px; line-height: 1.5; }
+.project p { max-width: 640px; margin-top: 4px; color: var(--text-soft); }
+.project .tools { margin-top: 12px; color: var(--text-quiet); }
+.project details { margin-top: 12px; }
+.project summary { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 15px; }
+.project summary .icon { width: 14px; height: 14px; }
+.project details ul { margin-top: 6px; }
+.project details ~ p { margin-top: 8px; font-size: 15px; }
+
+/* Below this width the three columns no longer fit on one row, so stop spreading them apart. */
+@media (max-width: 1100px) {
+  .background { justify-content: flex-start; }
+}
+
+@media (max-width: 760px) {
+  nav { gap: 18px; }
+  nav a { font-size: 16px; }
+
+  .skills ul { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-left: 0; }
+
+  .job summary { flex-wrap: wrap; gap: 12px; }
+  .job-icons { display: none; }
+  .job .date { order: 1; width: 100%; margin-top: -8px; padding-left: 86px; text-align: left; }
+  .job-body { padding: 0 0 24px; }
+  .timeline .job .date { padding-left: 96px; }
+  .timeline .job-body { padding-left: 40px; }
+  .unnumbered .job .date { padding-left: 56px; }
+  .unnumbered .job-body { padding-left: 0; }
+
+  .project { flex-direction: column; gap: 16px; }
+}
