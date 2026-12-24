@@ -201,7 +201,7 @@ export const projects: Project[] = [
       { name: "Tailwind CSS", icon: "tailwindcss" },
     ],
     points: [
-      "Rebuilt a live job board’s frontend in React and Tailwind: 16 pages and components, 84% of current UI code.",
+      "Built a live job board’s frontend in React and Tailwind: 16 pages and components, 84% of current UI code.",
       "Shipped 3 full-stack features (bookmarks, profile editing, reports) in React and Python.",
       "Wrote 59 unit and integration tests and fixed UI bugs over 74 commits."
     ],
