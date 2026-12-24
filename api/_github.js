@@ -59,16 +59,29 @@ async function calendarFromPage() {
 
 // The repo pushed to most recently (any branch). Updates right away, unlike the events feed.
 async function lastPush(token) {
-  const response = await fetch(`https://api.github.com/users/${LOGIN}/repos?sort=pushed&per_page=1`, {
-    headers: headers(token),
-  });
+  const url = `https://api.github.com/users/${LOGIN}/repos?sort=pushed&per_page=1`;
+  let response = await fetch(url, { headers: headers(token) });
+  // An expired or revoked token gets a 401; this endpoint is public, so ask again without it.
+  if (response.status === 401 && token) response = await fetch(url, { headers: headers() });
   if (!response.ok) return null;
   const [repo] = await response.json();
   return repo ? { repo: repo.name, url: repo.html_url, date: localDate(repo.pushed_at) } : null;
 }
 
+// Uses the API when a token is set. If the token has expired or the API call fails for any
+// other reason, falls back to reading the public contributions page.
+async function calendar(token) {
+  if (!token) return calendarFromPage();
+  try {
+    return await calendarFromApi(token);
+  } catch (error) {
+    console.warn(`GitHub API failed, reading the contributions page instead. ${error.message}`);
+    return calendarFromPage();
+  }
+}
+
 export async function getActivity(token = process.env.GITHUB_TOKEN) {
-  const [days, push] = await Promise.all([token ? calendarFromApi(token) : calendarFromPage(), lastPush(token)]);
+  const [days, push] = await Promise.all([calendar(token), lastPush(token)]);
   const today = localDate(Date.now());
   const year = Number(today.slice(0, 4));
   const yearTotal = Object.entries(days)
