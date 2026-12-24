@@ -18,7 +18,7 @@ export default function Projects() {
             <details>
               <summary>
                 <PlusIcon />
-                How it works
+                Details
               </summary>
               <ul>
                 {p.points.map((point) => (
