@@ -14,6 +14,7 @@ const unity = { name: "Unity", icon: "unity" };
 const csharp = { name: "C#", icon: "csharp" };
 const r = { name: "R", icon: "r" };
 const excel = { name: "Excel", icon: "excel.webp" };
+const restApi = { name: "REST API", icon: "restapi" };
 
 export const profile = {
   name: "Sharvari Deshpande",
@@ -39,7 +40,7 @@ export const skills: Tool[] = [
   r,
   spark,
   databricks,
-  azureDevOps,
+  restApi,
   { name: "React", icon: "react" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
   { name: "scikit-learn", icon: "scikitlearn" },
@@ -190,9 +191,9 @@ export const projects: Project[] = [
   {
     logo: "jobrec",
     name: "JobRec",
-    date: "Apr to Dec 2026",
+    date: "Jan to Dec 2026",
     summary:
-      "An applicant-focused job board that matches you to listings from your resume. I was one of four developers and worked mostly on the interface and bug fixes.",
+      "An applicant-focused job board that matches you to listings from your resume. I was one of four developers and worked mostly on the user interface and bug fixes.",
     tools: [
       python,
       { name: "JavaScript", icon: "javascript" },
@@ -200,9 +201,9 @@ export const projects: Project[] = [
       { name: "Tailwind CSS", icon: "tailwindcss" },
     ],
     points: [
-      "Rebuilt the frontend from server-rendered HTML in React and Tailwind, creating 16 pages and components (Jobs, Job Detail, Bookmarks, Profile) for a live job board.",
-      "Shipped job bookmarks, profile editing and anonymous listing reports end to end, writing both the React UI and the Python API, with reports rate-limited to 10 per hour.",
-      "Third-highest contributor to the project, with 74 commits and 9,000+ lines of code; fixed UI bugs and wrote 45 unit and integration tests.",
+      "Rebuilt a live job board’s frontend in React and Tailwind: 16 pages and components, 84% of current UI code.",
+      "Shipped 3 full-stack features (bookmarks, profile editing, reports) in React and Python.",
+      "Wrote 59 unit and integration tests and fixed UI bugs over 74 commits."
     ],
     links: [
       { href: "https://github.com/Work-At-JobRec/JobRec", label: "Code on GitHub" },
@@ -211,14 +212,14 @@ export const projects: Project[] = [
   {
     logo: "truthdrift",
     name: "TruthDrift",
-    date: "Apr to May 2026",
+    date: "Apr to Dec 2026",
     summary:
-      "Paste in AI-generated text and it tells you, sentence by sentence, which claims look made up and how confident it is.",
-    tools: [python, { name: "scikit-learn", icon: "scikitlearn" }, { name: "NumPy", icon: "numpy" }, { name: "Streamlit", icon: "streamlit" }],
+      "Paste in AI-generated text and checks each claim from text against Wikipedia, to see what sentences were hallucinated or correct.",
+    tools: [python, { name: "scikit-learn", icon: "scikitlearn" }, { name: "NumPy", icon: "numpy" }, { name: "Streamlit", icon: "streamlit" }, restApi],
     points: [
-      "Built a low-latency hallucination classifier on the FEVER dataset using TF-IDF and GloVe similarity features, reaching 0.72 F1 at 1.5 ms per sentence on CPU with no transformer inference.",
-      "Created a Streamlit frontend with per-sentence predictions and confidence scores for user-inputted AI-generated text.",
-      "Improved model accuracy by 10% by removing low-value GloVe embeddings.",
+      "Rebuilt claim-only classifier (Initial version of TruthDrift) as a retrieval-augmented fact checker over Wikipedia with 14 claim–evidence features, raising accuracy from 65.8% to 78.3% and F1 from 0.73 to 0.80 on 13K FEVER claims.",
+      "Compressed Wikipedia data (7 GB) to an index (63 MB, 99% smaller) and improved top-1 text retrieval by 11%.",
+      "Deployed live verification in Streamlit via the Wikimedia REST API with rate limiting and retry/backoff.",
     ],
     links: [{ href: "https://github.com/sharvari-deshp/TruthDrift", label: "Code on GitHub" }],
   },
